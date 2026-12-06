@@ -1,0 +1,19 @@
+on:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v7
+      - name: Update links
+        run: python3 scripts/links.py
+      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/deploy-pages@v4
